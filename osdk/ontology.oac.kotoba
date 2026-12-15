@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-marine-insurance
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.marineinsuranceactordescriptor.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-marine-insurance")
+  (:iri-base "https://itonami.cloud/ns/marine-insurance-actor-descriptor#")
+
+  (class :marine-insurance-actor-descriptor/ActorDescriptor
+    (:extends [:kotoba/Resource])
+    (:implements [:marine-insurance-actor-descriptor/DomainGovernedArtifact])
+    (:primary-key :marine-insurance-actor-descriptor/entityId)
+    (:required [:marine-insurance-actor-descriptor/entityId :marine-insurance-actor-descriptor/didWebIdentifier :marine-insurance-actor-descriptor/resolvableDid :marine-insurance-actor-descriptor/runtimeDeclaration :marine-insurance-actor-descriptor/edgeDeclaration :marine-insurance-actor-descriptor/snapshotDate :marine-insurance-actor-descriptor/migrationPending])
+    (:invariant "A DescriptorSnapshot must never be mutated after creation; it is a read-only reference to a specific repository commit.")
+    (:meaning "Immutable point-in-time capture of actor manifest and identity claims"))
+
+  (class :marine-insurance-actor-descriptor/DenyByDefaultGate
+    (:extends [:kotoba/Resource])
+    (:implements [:marine-insurance-actor-descriptor/DomainGovernedArtifact])
+    (:primary-key :marine-insurance-actor-descriptor/entityId)
+    (:required [:marine-insurance-actor-descriptor/entityId :marine-insurance-actor-descriptor/sourceFile :marine-insurance-actor-descriptor/lineCount :marine-insurance-actor-descriptor/attestationRequired :marine-insurance-actor-descriptor/effectSuppressionActive])
+    (:invariant "GateEvaluator returns deny-by-default; effects are only permitted when all required AttestationClaims are verified.")
+    (:meaning "Decision function that determines whether effects may be emitted"))
+
+  (class :marine-insurance-actor-descriptor/AttestationClaim
+    (:extends [:kotoba/Resource])
+    (:implements [:marine-insurance-actor-descriptor/DomainGovernedArtifact])
+    (:primary-key :marine-insurance-actor-descriptor/entityId)
+    (:required [:marine-insurance-actor-descriptor/entityId :marine-insurance-actor-descriptor/claimType :marine-insurance-actor-descriptor/issuerDid :marine-insurance-actor-descriptor/verified :marine-insurance-actor-descriptor/issuedAt])
+    (:invariant "EffectSuppressor must never emit a partial effect; either all effects pass or none are emitted.")
+    (:meaning "Mechanism that intercepts and discards write operations lacking valid attestation"))
+
+  (class :marine-insurance-actor-descriptor/CellPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:marine-insurance-actor-descriptor/DomainGovernedArtifact])
+    (:primary-key :marine-insurance-actor-descriptor/entityId)
+    (:required [:marine-insurance-actor-descriptor/entityId :marine-insurance-actor-descriptor/targetNamespace :marine-insurance-actor-descriptor/plannedOperations :marine-insurance-actor-descriptor/executionEligible :marine-insurance-actor-descriptor/generatedAt])
+    (:invariant "PlanArtifact contains data only; it must never contain executable code or trigger side effects.")
+    (:meaning "Non-executable description of intended write operations"))
+
+  (class :marine-insurance-actor-descriptor/MigrationTodoItem
+    (:extends [:kotoba/Resource])
+    (:implements [:marine-insurance-actor-descriptor/DomainGovernedArtifact])
+    (:primary-key :marine-insurance-actor-descriptor/entityId)
+    (:required [:marine-insurance-actor-descriptor/entityId :marine-insurance-actor-descriptor/itemDescription :marine-insurance-actor-descriptor/completed :marine-insurance-actor-descriptor/priority])
+    (:invariant "The claimed DID (non-resolvable) and the resolvable DID must be stored as distinct properties and never conflated.")
+    (:meaning "Separation between claimed identity and resolvable identity"))
+
+  (class :marine-insurance-actor-descriptor/InsuranceSubject
+    (:extends [:kotoba/Resource])
+    (:implements [:marine-insurance-actor-descriptor/DomainGovernedArtifact])
+    (:primary-key :marine-insurance-actor-descriptor/entityId)
+    (:required [:marine-insurance-actor-descriptor/entityId :marine-insurance-actor-descriptor/coverageType :marine-insurance-actor-descriptor/processedHere :marine-insurance-actor-descriptor/referencedInDescriptor])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A marine insurance coverage type referenced by the descriptor but not processed in this repository."))
+
+  (relation :marine-insurance-actor-descriptor/governsDescriptor
+    (:from :marine-insurance-actor-descriptor/DenyByDefaultGate)
+    (:to :marine-insurance-actor-descriptor/ActorDescriptor)
+    (:foreign-key :marine-insurance-actor-descriptor/entityId))
+
+  (relation :marine-insurance-actor-descriptor/requiresAttestation
+    (:from :marine-insurance-actor-descriptor/DenyByDefaultGate)
+    (:to :marine-insurance-actor-descriptor/AttestationClaim)
+    (:foreign-key :marine-insurance-actor-descriptor/entityId))
+
+  (relation :marine-insurance-actor-descriptor/producesCellPlan
+    (:from :marine-insurance-actor-descriptor/DenyByDefaultGate)
+    (:to :marine-insurance-actor-descriptor/CellPlan)
+    (:foreign-key :marine-insurance-actor-descriptor/entityId))
+
+  (relation :marine-insurance-actor-descriptor/tracksMigration
+    (:from :marine-insurance-actor-descriptor/ActorDescriptor)
+    (:to :marine-insurance-actor-descriptor/MigrationTodoItem)
+    (:foreign-key :marine-insurance-actor-descriptor/entityId))
+
+  (relation :marine-insurance-actor-descriptor/referencesSubject
+    (:from :marine-insurance-actor-descriptor/ActorDescriptor)
+    (:to :marine-insurance-actor-descriptor/InsuranceSubject)
+    (:foreign-key :marine-insurance-actor-descriptor/entityId))
+
+  (action :marine-insurance-actor-descriptor/verify-attestation-chain
+    (:target :marine-insurance-actor-descriptor/AttestationClaim)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Cryptographically verify a claim and update its verified status, enabling or blocking gate effect emission."))
+
+  (action :marine-insurance-actor-descriptor/generate-cell-plan
+    (:target :marine-insurance-actor-descriptor/CellPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produce a planning artifact describing intended write operations and their targets without executing them."))
+
+  (action :marine-insurance-actor-descriptor/toggle-effect-suppression
+    (:target :marine-insurance-actor-descriptor/DenyByDefaultGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activate or deactivate the deny-by-default gate to allow or block all write effects."))
+
+  (action :marine-insurance-actor-descriptor/complete-migration-item
+    (:target :marine-insurance-actor-descriptor/MigrationTodoItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a codemod migration TODO item as completed and decrement the pending count."))
+
+  (action :marine-insurance-actor-descriptor/register-insurance-subject
+    (:target :marine-insurance-actor-descriptor/InsuranceSubject)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a marine insurance coverage type as a referenced subject in the descriptor ontology."))
+
+)

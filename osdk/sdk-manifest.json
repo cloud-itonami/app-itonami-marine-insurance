@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-marine-insurance-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiMarineInsurance",
+  "ontologySha256": "907d742ad1b450c7b9799bade8e0ae0abe7d3da383effa2133ea0670cba932d2",
+  "ontologyMetadataSha256": "235ce92b854f76e50f2b174dfba31f917f75312e648120624bd9eba08cd3e478",
+  "sdkTreeSha256": "85de5943a09eb40111478ccd69a74d0788dab02cd1cafcd3433848cf29a54a46",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "cbf082160d9d1272964be51121974e19009a3dfa72d1da7370ccf720b4e00277"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "c2a21179f18513b5af1bcb0ad5221f621402643f05b0af469c9e993ed985bb5c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "02cf5c46ee7540cb616049a8dee2a59b05f39712dddea7c61698c0316839af61"
+    },
+    {
+      "path": "sdk/ontology/actions/completeMigrationItem.ts",
+      "sha256": "5309b490f42b7633094f0e50b1fbee5ff48ce97bb396a9ddf773dafea14fdfbc"
+    },
+    {
+      "path": "sdk/ontology/actions/generateCellPlan.ts",
+      "sha256": "a541f077526eaaecec7e4362bb73c19e5220e1862bf788020f1ce9fef9e01ec1"
+    },
+    {
+      "path": "sdk/ontology/actions/registerInsuranceSubject.ts",
+      "sha256": "df1617a0f13d58103cb8072fa550e7222525b9dfc81fb197547fb41b99560680"
+    },
+    {
+      "path": "sdk/ontology/actions/toggleEffectSuppression.ts",
+      "sha256": "5804ba1bc2ddc1aa5e58c7227f258fcb6f6c56298964ba01d6fb113678d9da79"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyAttestationChain.ts",
+      "sha256": "396cde70a9e9c17e5c3a61290aebceb773e7e6d26afefe9c8eb9da755aa56b02"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "9377ea3f94da2571336193cf2ac2b14925adddd22c44bb4dbd14483749d808c2"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ba3cea57f988b2f441a772a9043f3829102098efff16c74bc75befd1443e8746"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorDescriptor.ts",
+      "sha256": "d9cd701764cafa87186df5736676b65f4f50117f05ee221ee642dfcba591bbe9"
+    },
+    {
+      "path": "sdk/ontology/objects/AttestationClaim.ts",
+      "sha256": "2d4d6d4ff1c8fc32410a1232e16aa8af2386f32605ccf69175f4987569ca6b2d"
+    },
+    {
+      "path": "sdk/ontology/objects/CellPlan.ts",
+      "sha256": "f5724e5cc0eb2254f9513b5789079dc9cb0f206ebe68c83ace9fb4ffe40c20a4"
+    },
+    {
+      "path": "sdk/ontology/objects/DenyByDefaultGate.ts",
+      "sha256": "5585470378dd97c93cf66803bd3c8a801e7b8689658ae6166b019c9ebfdbba55"
+    },
+    {
+      "path": "sdk/ontology/objects/InsuranceSubject.ts",
+      "sha256": "a93ecd363c38d832f9acda57a10709a2a758cf5453513bb26af2539ee8a095b1"
+    },
+    {
+      "path": "sdk/ontology/objects/MigrationTodoItem.ts",
+      "sha256": "9d9abbc4008b99ec197964be391498c7d41a0b46bfd2dccb15f882476cf1c5ab"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
