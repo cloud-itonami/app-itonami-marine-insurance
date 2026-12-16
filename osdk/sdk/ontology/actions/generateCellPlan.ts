@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateCellPlan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    effectDigest: {
+      displayName: 'EffectDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -28,12 +40,6 @@ export namespace generateCellPlan {
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    executionEligible: {
-      displayName: 'ExecutionEligible';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,14 +59,26 @@ export namespace generateCellPlan {
       nullable: false;
       type: 'string';
     };
-    plannedOperations: {
-      displayName: 'PlannedOperations';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    plannedEffectCount: {
+      displayName: 'PlannedEffectCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    targetNamespace: {
-      displayName: 'TargetNamespace';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetCell: {
+      displayName: 'TargetCell';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,16 +98,18 @@ export namespace generateCellPlan {
   };
 
   /**
-   * Produce a planning artifact describing intended write operations and their targets without executing them.
+   * Produces a cell plan describing what effects would be written and where. The plan is data only — no write is executed by this action.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly effectDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
-
-    readonly executionEligible: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -97,9 +117,13 @@ export namespace generateCellPlan {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly plannedOperations: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetNamespace: ActionParam.PrimitiveType<'string'>;
+    readonly plannedEffectCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetCell: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace generateCellPlan {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Produce a planning artifact describing intended write operations and their targets without executing them.
+     * Produces a cell plan describing what effects would be written and where. The plan is data only — no write is executed by this action.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateCellPlan.Params,
@@ -124,28 +148,31 @@ export namespace generateCellPlan {
 }
 
 /**
- * Produce a planning artifact describing intended write operations and their targets without executing them.
+ * Produces a cell plan describing what effects would be written and where. The plan is data only — no write is executed by this action.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} effectDigest
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"boolean">} executionEligible
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} plannedOperations
- * @param {ActionParam.PrimitiveType<"string">} targetNamespace
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} plannedEffectCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetCell
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateCellPlan extends ActionDefinition<generateCellPlan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateCellPlan';
-    description: 'Produce a planning artifact describing intended write operations and their targets without executing them.';
+    description: 'Produces a cell plan describing what effects would be written and where. The plan is data only — no write is executed by this action.';
     displayName: 'Generate Cell Plan';
     modifiedEntities: {
       CellPlan: {

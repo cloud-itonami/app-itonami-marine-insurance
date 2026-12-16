@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ActorDescriptor } from './ActorDescriptor.js';
 import type { AttestationClaim } from './AttestationClaim.js';
-import type { CellPlan } from './CellPlan.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,21 +17,23 @@ import type {
 
 export namespace DenyByDefaultGate {
   export type PropertyKeys =
-    | 'attestationRequired'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectSuppressionActive'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'gateActive'
     | 'governanceStatus'
-    | 'lineCount'
-    | 'sourceFile'
+    | 'lastEvaluatedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'requiredClaimCount'
+    | 'sourceFileDigest'
+    | 'suppressionCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly generatedPlans: CellPlan.ObjectSet;
-    readonly governedDescriptors: ActorDescriptor.ObjectSet;
     readonly requiredClaims: AttestationClaim.ObjectSet;
   }
 
@@ -41,21 +41,15 @@ export namespace DenyByDefaultGate {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationRequired'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestationRequired: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectSuppressionActive'
-     */
-    readonly effectSuppressionActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -77,21 +71,51 @@ export namespace DenyByDefaultGate {
     /**
      *   property status: active
      *
+     *   display name: 'GateActive'
+     */
+    readonly gateActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineCount'
+     *   display name: 'LastEvaluatedAt'
      */
-    readonly lineCount: $PropType['integer'] | undefined;
+    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceFile'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceFile: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequiredClaimCount'
+     */
+    readonly requiredClaimCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceFileDigest'
+     */
+    readonly sourceFileDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SuppressionCount'
+     */
+    readonly suppressionCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -134,8 +158,8 @@ export interface DenyByDefaultGate extends $ObjectTypeDefinition {
     strictProps: DenyByDefaultGate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DenyByDefaultGate';
-    description: 'The murakumo gate logic that suppresses all write effects unless a complete attestation chain is present.';
-    displayName: 'Deny-by-Default Gate';
+    description: 'The murakumo gate that suppresses all effects unless a complete attestation chain is present. This is the sole enforcement point in the repository.';
+    displayName: 'Deny-By-Default Gate';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -143,14 +167,12 @@ export interface DenyByDefaultGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      generatedPlans: $ObjectMetadata.Link<CellPlan, true>;
-      governedDescriptors: $ObjectMetadata.Link<ActorDescriptor, true>;
       requiredClaims: $ObjectMetadata.Link<AttestationClaim, true>;
     };
     pluralDisplayName: '';
@@ -160,21 +182,15 @@ export interface DenyByDefaultGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationRequired'
+       *   display name: 'CanonicalTargetId'
        */
-      attestationRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectSuppressionActive'
-       */
-      effectSuppressionActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,21 +212,51 @@ export interface DenyByDefaultGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GateActive'
+       */
+      gateActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineCount'
+       *   display name: 'LastEvaluatedAt'
        */
-      lineCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceFile'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceFile: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequiredClaimCount'
+       */
+      requiredClaimCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceFileDigest'
+       */
+      sourceFileDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SuppressionCount'
+       */
+      suppressionCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

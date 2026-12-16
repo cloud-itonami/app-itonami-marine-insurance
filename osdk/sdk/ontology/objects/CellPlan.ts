@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DenyByDefaultGate } from './DenyByDefaultGate.js';
+import type { ActorDescriptor } from './ActorDescriptor.js';
+import type { InsuranceSubject } from './InsuranceSubject.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +18,45 @@ import type {
 
 export namespace CellPlan {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'effectDigest'
     | 'egressPermitted'
     | 'entityId'
-    | 'executionEligible'
     | 'executionMode'
     | 'generatedAt'
     | 'governanceStatus'
-    | 'plannedOperations'
-    | 'targetNamespace'
+    | 'ontologyVerificationState'
+    | 'plannedEffectCount'
+    | 'repositoryAnchorId'
+    | 'targetCell'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly producingGate: $SingleLinkAccessor<DenyByDefaultGate>;
+    readonly actorDescriptor: $SingleLinkAccessor<ActorDescriptor>;
+    readonly targetSubjects: InsuranceSubject.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EffectDigest'
+     */
+    readonly effectDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,12 +69,6 @@ export namespace CellPlan {
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExecutionEligible'
-     */
-    readonly executionEligible: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +90,27 @@ export namespace CellPlan {
     /**
      *   property status: active
      *
-     *   display name: 'PlannedOperations'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly plannedOperations: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetNamespace'
+     *   display name: 'PlannedEffectCount'
      */
-    readonly targetNamespace: $PropType['string'] | undefined;
+    readonly plannedEffectCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetCell'
+     */
+    readonly targetCell: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +153,7 @@ export interface CellPlan extends $ObjectTypeDefinition {
     strictProps: CellPlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CellPlan';
-    description: 'The planning artifact returned by the gate that describes what would be written and where, without performing the write.';
+    description: 'A plan describing what would be written and where if effects were to be executed. Contains :effects as data only — the plan is not an executor.';
     displayName: 'Cell Plan';
     icon: {
       type: 'blueprint';
@@ -139,13 +162,14 @@ export interface CellPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producingGate: $ObjectMetadata.Link<DenyByDefaultGate, false>;
+      actorDescriptor: $ObjectMetadata.Link<ActorDescriptor, false>;
+      targetSubjects: $ObjectMetadata.Link<InsuranceSubject, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +178,21 @@ export interface CellPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EffectDigest'
+       */
+      effectDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,12 +205,6 @@ export interface CellPlan extends $ObjectTypeDefinition {
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExecutionEligible'
-       */
-      executionEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +226,27 @@ export interface CellPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PlannedOperations'
+       *   display name: 'OntologyVerificationState'
        */
-      plannedOperations: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetNamespace'
+       *   display name: 'PlannedEffectCount'
        */
-      targetNamespace: $PropertyDef<'string', 'nullable', 'single'>;
+      plannedEffectCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetCell'
+       */
+      targetCell: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

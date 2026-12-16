@@ -1,9 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DenyByDefaultGate } from './DenyByDefaultGate.js';
+import type { AttestationClaim } from './AttestationClaim.js';
+import type { CellPlan } from './CellPlan.js';
 import type { MigrationTodoItem } from './MigrationTodoItem.js';
-import type { InsuranceSubject } from './InsuranceSubject.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +21,44 @@ import type {
 
 export namespace ActorDescriptor {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'codemodComplete'
     | 'createdAt'
     | 'didWebIdentifier'
-    | 'edgeDeclaration'
+    | 'didWebResolvable'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'migrationPending'
-    | 'resolvableDid'
-    | 'runtimeDeclaration'
+    | 'manifestDigest'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'runtimeTarget'
     | 'snapshotDate'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingGate: $SingleLinkAccessor<DenyByDefaultGate>;
-    readonly migrationItems: MigrationTodoItem.ObjectSet;
-    readonly referencedSubjects: InsuranceSubject.ObjectSet;
+    readonly attestationClaims: AttestationClaim.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly cellPlans: CellPlan.ObjectSet;
+    readonly migrationTodoItems: MigrationTodoItem.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodemodComplete'
+     */
+    readonly codemodComplete: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -55,9 +74,9 @@ export namespace ActorDescriptor {
     /**
      *   property status: active
      *
-     *   display name: 'EdgeDeclaration'
+     *   display name: 'DidWebResolvable'
      */
-    readonly edgeDeclaration: $PropType['string'] | undefined;
+    readonly didWebResolvable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -85,21 +104,27 @@ export namespace ActorDescriptor {
     /**
      *   property status: active
      *
-     *   display name: 'MigrationPending'
+     *   display name: 'ManifestDigest'
      */
-    readonly migrationPending: $PropType['boolean'] | undefined;
+    readonly manifestDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolvableDid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly resolvableDid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuntimeDeclaration'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runtimeDeclaration: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RuntimeTarget'
+     */
+    readonly runtimeTarget: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +173,7 @@ export interface ActorDescriptor extends $ObjectTypeDefinition {
     strictProps: ActorDescriptor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ActorDescriptor';
-    description: 'The declarative manifest that names the actor, declares its identity claims, and specifies the pipeline it would execute if deployed.';
+    description: 'The declarative identity and pipeline manifest for the marine-insurance actor. Captures what the actor names, what it requires, and which pipeline it declares — not what it execute';
     displayName: 'Actor Descriptor';
     icon: {
       type: 'blueprint';
@@ -157,20 +182,34 @@ export interface ActorDescriptor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingGate: $ObjectMetadata.Link<DenyByDefaultGate, false>;
-      migrationItems: $ObjectMetadata.Link<MigrationTodoItem, true>;
-      referencedSubjects: $ObjectMetadata.Link<InsuranceSubject, true>;
+      attestationClaims: $ObjectMetadata.Link<AttestationClaim, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      cellPlans: $ObjectMetadata.Link<CellPlan, true>;
+      migrationTodoItems: $ObjectMetadata.Link<MigrationTodoItem, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodemodComplete'
+       */
+      codemodComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +225,9 @@ export interface ActorDescriptor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EdgeDeclaration'
+       *   display name: 'DidWebResolvable'
        */
-      edgeDeclaration: $PropertyDef<'string', 'nullable', 'single'>;
+      didWebResolvable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +255,27 @@ export interface ActorDescriptor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MigrationPending'
+       *   display name: 'ManifestDigest'
        */
-      migrationPending: $PropertyDef<'boolean', 'nullable', 'single'>;
+      manifestDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolvableDid'
+       *   display name: 'OntologyVerificationState'
        */
-      resolvableDid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuntimeDeclaration'
+       *   display name: 'RepositoryAnchorId'
        */
-      runtimeDeclaration: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RuntimeTarget'
+       */
+      runtimeTarget: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

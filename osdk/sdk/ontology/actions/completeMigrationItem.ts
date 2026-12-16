@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace completeMigrationItem {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    addedAt: {
+      displayName: 'AddedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     completed: {
       displayName: 'Completed';
       multiplicity: false;
@@ -53,11 +65,23 @@ export namespace completeMigrationItem {
       nullable: false;
       type: 'string';
     };
-    priority: {
-      displayName: 'Priority';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourcePath: {
+      displayName: 'SourcePath';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -74,9 +98,13 @@ export namespace completeMigrationItem {
   };
 
   /**
-   * Mark a codemod migration TODO item as completed and decrement the pending count.
+   * Marks a single codemod migration todo item as completed, updating the overall codemod progress tracked in MIGRATION-TODO.md.
    */
   export interface Params {
+    readonly addedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly completed: ActionParam.PrimitiveType<'boolean'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -91,7 +119,11 @@ export namespace completeMigrationItem {
 
     readonly itemDescription: ActionParam.PrimitiveType<'string'>;
 
-    readonly priority: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourcePath: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +133,7 @@ export namespace completeMigrationItem {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a codemod migration TODO item as completed and decrement the pending count.
+     * Marks a single codemod migration todo item as completed, updating the overall codemod progress tracked in MIGRATION-TODO.md.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: completeMigrationItem.Params,
@@ -116,12 +148,14 @@ export namespace completeMigrationItem {
 }
 
 /**
- * Mark a codemod migration TODO item as completed and decrement the pending count.
+ * Marks a single codemod migration todo item as completed, updating the overall codemod progress tracked in MIGRATION-TODO.md.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [addedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"boolean">} completed
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -129,14 +163,16 @@ export namespace completeMigrationItem {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} itemDescription
- * @param {ActionParam.PrimitiveType<"integer">} priority
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourcePath
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface completeMigrationItem extends ActionDefinition<completeMigrationItem.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'completeMigrationItem';
-    description: 'Mark a codemod migration TODO item as completed and decrement the pending count.';
+    description: 'Marks a single codemod migration todo item as completed, updating the overall codemod progress tracked in MIGRATION-TODO.md.';
     displayName: 'Complete Migration Item';
     modifiedEntities: {
       MigrationTodoItem: {
