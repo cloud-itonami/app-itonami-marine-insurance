@@ -17,6 +17,8 @@ import type {
 
 export namespace MigrationTodoItem {
   export type PropertyKeys =
+    | 'addedAt'
+    | 'canonicalTargetId'
     | 'completed'
     | 'createdAt'
     | 'egressPermitted'
@@ -24,15 +26,29 @@ export namespace MigrationTodoItem {
     | 'executionMode'
     | 'governanceStatus'
     | 'itemDescription'
-    | 'priority'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourcePath'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly trackedByDescriptor: $SingleLinkAccessor<ActorDescriptor>;
+    readonly actorDescriptor: $SingleLinkAccessor<ActorDescriptor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AddedAt'
+     */
+    readonly addedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,9 +94,21 @@ export namespace MigrationTodoItem {
     /**
      *   property status: active
      *
-     *   display name: 'Priority'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly priority: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourcePath'
+     */
+    readonly sourcePath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,8 +151,8 @@ export interface MigrationTodoItem extends $ObjectTypeDefinition {
     strictProps: MigrationTodoItem.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MigrationTodoItem';
-    description: 'An individual unchecked item in the MIGRATION-TODO.md tracking codemod progress.';
-    displayName: 'Migration TODO Item';
+    description: 'A single item from MIGRATION-TODO.md tracking codemod progress from the etzhayyim monorepo snapshot. All items start unchecked.';
+    displayName: 'Migration Todo Item';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -132,18 +160,30 @@ export interface MigrationTodoItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      trackedByDescriptor: $ObjectMetadata.Link<ActorDescriptor, false>;
+      actorDescriptor: $ObjectMetadata.Link<ActorDescriptor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AddedAt'
+       */
+      addedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +229,21 @@ export interface MigrationTodoItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Priority'
+       *   display name: 'OntologyVerificationState'
        */
-      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourcePath'
+       */
+      sourcePath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

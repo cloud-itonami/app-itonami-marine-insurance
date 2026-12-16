@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ActorDescriptor } from './ActorDescriptor.js';
+import type { CellPlan } from './CellPlan.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +17,39 @@ import type {
 
 export namespace InsuranceSubject {
   export type PropertyKeys =
-    | 'coverageType'
+    | 'active'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'processedHere'
-    | 'referencedInDescriptor'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'registrationDigest'
+    | 'repositoryAnchorId'
+    | 'subjectCategory'
+    | 'subjectName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly referencingDescriptor: $SingleLinkAccessor<ActorDescriptor>;
+    readonly cellPlan: $SingleLinkAccessor<CellPlan>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoverageType'
+     *   display name: 'Active'
      */
-    readonly coverageType: $PropType['string'] | undefined;
+    readonly active: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +83,39 @@ export namespace InsuranceSubject {
     /**
      *   property status: active
      *
-     *   display name: 'ProcessedHere'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly processedHere: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReferencedInDescriptor'
+     *   display name: 'RegisteredAt'
      */
-    readonly referencedInDescriptor: $PropType['boolean'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationDigest'
+     */
+    readonly registrationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubjectCategory'
+     */
+    readonly subjectCategory: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubjectName'
+     */
+    readonly subjectName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +158,7 @@ export interface InsuranceSubject extends $ObjectTypeDefinition {
     strictProps: InsuranceSubject.StrictProps;
     requiredProps: 'entityId';
     apiName: 'InsuranceSubject';
-    description: 'A marine insurance coverage type referenced by the descriptor but not processed in this repository.';
+    description: 'A registered insurance subject (vessel, cargo, or hull) tracked for descriptor and attestation purposes. Does not represent live underwriting or rating.';
     displayName: 'Insurance Subject';
     icon: {
       type: 'blueprint';
@@ -132,13 +167,13 @@ export interface InsuranceSubject extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referencingDescriptor: $ObjectMetadata.Link<ActorDescriptor, false>;
+      cellPlan: $ObjectMetadata.Link<CellPlan, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -147,9 +182,15 @@ export interface InsuranceSubject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CoverageType'
+       *   display name: 'Active'
        */
-      coverageType: $PropertyDef<'string', 'nullable', 'single'>;
+      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +224,39 @@ export interface InsuranceSubject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProcessedHere'
+       *   display name: 'OntologyVerificationState'
        */
-      processedHere: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReferencedInDescriptor'
+       *   display name: 'RegisteredAt'
        */
-      referencedInDescriptor: $PropertyDef<'boolean', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationDigest'
+       */
+      registrationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubjectCategory'
+       */
+      subjectCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubjectName'
+       */
+      subjectName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-marine-insurance
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.marineinsuranceactordescriptor.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-marine-insurance")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 850)
+    (:md/sha256 "74c6da5c27eda1b02a69977385280d0d93a268c334e1c2fd76df1dd61350e83d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 7220)
+    (:md/sha256 "2fd9c9b759ccc16a9827b35c686d224f1b1805c8af4a10ae4210ecf6e4b70be8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/adr/0001-descriptor-snapshot-not-an-executor.md")
+    (:md/role :adr)
+    (:md/bytes 6434)
+    (:md/sha256 "f85cff44412d0f6cc4976d2c0abf9a576228b85c71c1ada252da39b24f0f35b6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 6528)
+    (:md/sha256 "3fbb4e902b1d1aa0ecc8d9aec4c49755d35ddd5f600fc4dd597487dc4eb834a3"))
+
+)

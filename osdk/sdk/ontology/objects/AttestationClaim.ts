@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ActorDescriptor } from './ActorDescriptor.js';
 import type { DenyByDefaultGate } from './DenyByDefaultGate.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,23 +18,53 @@ import type {
 
 export namespace AttestationClaim {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'chainVerified'
+    | 'claimIssuer'
+    | 'claimSubject'
     | 'claimType'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'expiresAt'
     | 'governanceStatus'
     | 'issuedAt'
-    | 'issuerDid'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verified';
+    | 'validationDigest';
 
   export interface Links {
-    readonly requiredByGate: $SingleLinkAccessor<DenyByDefaultGate>;
+    readonly actorDescriptor: $SingleLinkAccessor<ActorDescriptor>;
+    readonly denyByDefaultGate: $SingleLinkAccessor<DenyByDefaultGate>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ChainVerified'
+     */
+    readonly chainVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClaimIssuer'
+     */
+    readonly claimIssuer: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClaimSubject'
+     */
+    readonly claimSubject: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,6 +98,12 @@ export namespace AttestationClaim {
     /**
      *   property status: active
      *
+     *   display name: 'ExpiresAt'
+     */
+    readonly expiresAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -79,9 +116,15 @@ export namespace AttestationClaim {
     /**
      *   property status: active
      *
-     *   display name: 'IssuerDid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuerDid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,12 +137,6 @@ export namespace AttestationClaim {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Verified'
-     */
-    readonly verified: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +167,7 @@ export interface AttestationClaim extends $ObjectTypeDefinition {
     strictProps: AttestationClaim.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AttestationClaim';
-    description: 'An identity or capability claim that must be verified before the gate permits any write effect.';
+    description: 'A single attestation claim within the identity-claims chain. Each claim must be verified before the deny-by-default gate permits any effect to be emitted.';
     displayName: 'Attestation Claim';
     icon: {
       type: 'blueprint';
@@ -139,18 +176,43 @@ export interface AttestationClaim extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      requiredByGate: $ObjectMetadata.Link<DenyByDefaultGate, false>;
+      actorDescriptor: $ObjectMetadata.Link<ActorDescriptor, false>;
+      denyByDefaultGate: $ObjectMetadata.Link<DenyByDefaultGate, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ChainVerified'
+       */
+      chainVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClaimIssuer'
+       */
+      claimIssuer: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClaimSubject'
+       */
+      claimSubject: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,6 +246,12 @@ export interface AttestationClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExpiresAt'
+       */
+      expiresAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -196,9 +264,15 @@ export interface AttestationClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuerDid'
+       *   display name: 'OntologyVerificationState'
        */
-      issuerDid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,12 +285,6 @@ export interface AttestationClaim extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Verified'
-       */
-      verified: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.AttestationClaim';
     status: 'ACTIVE';

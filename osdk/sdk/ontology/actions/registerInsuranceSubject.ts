@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerInsuranceSubject {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    coverageType: {
-      displayName: 'CoverageType';
+    active: {
+      displayName: 'Active';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,17 +53,41 @@ export namespace registerInsuranceSubject {
       nullable: false;
       type: 'string';
     };
-    processedHere: {
-      displayName: 'ProcessedHere';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
-    referencedInDescriptor: {
-      displayName: 'ReferencedInDescriptor';
+    registeredAt: {
+      displayName: 'RegisteredAt';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
+    };
+    registrationDigest: {
+      displayName: 'RegistrationDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    subjectCategory: {
+      displayName: 'SubjectCategory';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    subjectName: {
+      displayName: 'SubjectName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -74,10 +104,12 @@ export namespace registerInsuranceSubject {
   };
 
   /**
-   * Register a marine insurance coverage type as a referenced subject in the descriptor ontology.
+   * Registers a new insurance subject (vessel, cargo, or hull) into the descriptor pipeline for attestation and cell-plan tracking. Does not initiate underwriting.
    */
   export interface Params {
-    readonly coverageType: ActionParam.PrimitiveType<'string'>;
+    readonly active?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -89,9 +121,17 @@ export namespace registerInsuranceSubject {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly processedHere: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly referencedInDescriptor: ActionParam.PrimitiveType<'boolean'>;
+    readonly registeredAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly registrationDigest?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly subjectCategory: ActionParam.PrimitiveType<'string'>;
+
+    readonly subjectName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +141,7 @@ export namespace registerInsuranceSubject {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a marine insurance coverage type as a referenced subject in the descriptor ontology.
+     * Registers a new insurance subject (vessel, cargo, or hull) into the descriptor pipeline for attestation and cell-plan tracking. Does not initiate underwriting.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerInsuranceSubject.Params,
@@ -116,27 +156,32 @@ export namespace registerInsuranceSubject {
 }
 
 /**
- * Register a marine insurance coverage type as a referenced subject in the descriptor ontology.
+ * Registers a new insurance subject (vessel, cargo, or hull) into the descriptor pipeline for attestation and cell-plan tracking. Does not initiate underwriting.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} coverageType
+ * @param {ActionParam.PrimitiveType<"boolean">} [active]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} processedHere
- * @param {ActionParam.PrimitiveType<"boolean">} referencedInDescriptor
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registeredAt
+ * @param {ActionParam.PrimitiveType<"string">} [registrationDigest]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} subjectCategory
+ * @param {ActionParam.PrimitiveType<"string">} subjectName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerInsuranceSubject extends ActionDefinition<registerInsuranceSubject.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerInsuranceSubject';
-    description: 'Register a marine insurance coverage type as a referenced subject in the descriptor ontology.';
+    description: 'Registers a new insurance subject (vessel, cargo, or hull) into the descriptor pipeline for attestation and cell-plan tracking. Does not initiate underwriting.';
     displayName: 'Register Insurance Subject';
     modifiedEntities: {
       InsuranceSubject: {
